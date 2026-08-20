@@ -1,0 +1,71 @@
+﻿<Window x:Class="Merissa.EditRepairDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="✏️ Редактирование ремонта" 
+        Height="597.368" Width="500"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Объект:" FontWeight="Bold" Margin="0,5"/>
+        <ComboBox x:Name="cmbObject" Grid.Row="1" Height="30" Margin="0,0,0,10"
+                  DisplayMemberPath="address" SelectedValuePath="object_id" IsEnabled="False"/>
+
+        <TextBlock Grid.Row="2" Text="Дата начала:" FontWeight="Bold" Margin="0,5"/>
+        <DatePicker x:Name="dpStartDate" Grid.Row="3" Height="30" Margin="0,0,0,10"/>
+
+        <TextBlock Grid.Row="4" Text="Дата окончания:" FontWeight="Bold" Margin="0,5"/>
+        <DatePicker x:Name="dpEndDate" Grid.Row="5" Height="30" Margin="0,0,0,10"/>
+
+        <TextBlock Grid.Row="6" Text="Тип ремонта:" FontWeight="Bold" Margin="0,5"/>
+        <ComboBox x:Name="cmbRepairType" Grid.Row="7" Height="30" Margin="0,0,0,10">
+            <ComboBoxItem Content="косметический"/>
+            <ComboBoxItem Content="текущий"/>
+            <ComboBoxItem Content="капитальный"/>
+        </ComboBox>
+
+        <TextBlock Grid.Row="8" Text="Описание работ:" FontWeight="Bold" Margin="0,5"/>
+        <TextBox x:Name="txtDescription" Grid.Row="9" Height="60" TextWrapping="Wrap"
+                 AcceptsReturn="True" VerticalScrollBarVisibility="Auto" Margin="0,26,0,152"/>
+
+        <Grid Grid.Row="9" Margin="0,95,0,87">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Стоимость (₽):" FontWeight="Bold" Margin="0,5"/>
+                <TextBox x:Name="txtCost" Height="30" Margin="0,0,10,0"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1">
+                <TextBlock Text="Подрядчик:" FontWeight="Bold" Margin="0,5"/>
+                <TextBox x:Name="txtContractor" Height="30" Margin="0,0,0,0"/>
+            </StackPanel>
+        </Grid>
+
+        <StackPanel Grid.Row="9" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,157,0,35">
+            <Button x:Name="BtnSave" Click="BtnSave_Click" 
+                    Content="💾 Сохранить" Width="100" Height="35" Margin="0,6,10,6"
+                    Background="#27AE60" Foreground="White" FontWeight="Bold"/>
+            <Button x:Name="BtnCancel" Click="BtnCancel_Click" 
+                    Content="❌ Отмена" Width="100" Height="35"
+                    Background="#95A5A6" Foreground="White" FontWeight="Bold"/>
+        </StackPanel>
+    </Grid>
+</Window>

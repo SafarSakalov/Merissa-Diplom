@@ -1,0 +1,178 @@
+﻿<Window x:Class="Merissa.StatisticsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="📊 Статистика и диаграммы" 
+        Height="750" Width="1000"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResize"
+        Loaded="Window_Loaded">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <Border Grid.Row="0" Background="#2C3E50" CornerRadius="5" Margin="0,0,0,10">
+            <TextBlock Text="📊 Аналитика и статистика по объектам недвижимости" 
+                       FontSize="18" FontWeight="Bold" Foreground="White" 
+                       HorizontalAlignment="Center" Padding="15"/>
+        </Border>
+
+        <!-- Вкладки с прокруткой -->
+        <TabControl x:Name="MainTabControl" Grid.Row="1" Margin="0,10" FontSize="13">
+
+            <!-- ====== Вкладка 1: Статусы ====== -->
+            <TabItem Header="🏷 Статусы помещений">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+                    <Grid Margin="10">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="400"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Text="📊 Распределение объектов по статусам" 
+                                   FontSize="14" FontWeight="Bold" Margin="0,0,0,10"/>
+
+                        <Border Grid.Row="1" Background="#F5F5F5" BorderBrush="#DDD" BorderThickness="1" CornerRadius="5">
+                            <Canvas x:Name="StatusPieCanvas" Width="450" Height="350" 
+                                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+
+                        <WrapPanel x:Name="StatusLegend" Grid.Row="2" Orientation="Horizontal" 
+                                   HorizontalAlignment="Center" Margin="0,10"/>
+
+                        <DataGrid x:Name="StatusGrid" Grid.Row="3" AutoGenerateColumns="True" 
+                                  HeadersVisibility="Column" IsReadOnly="True"
+                                  FontSize="13" Margin="0,10,0,0" RowHeight="30" MaxHeight="300"/>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- ====== Вкладка 2: Категории ====== -->
+            <TabItem Header="🏢 Категории объектов">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+                    <Grid Margin="10">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="450"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Text="📊 Количество объектов по категориям" 
+                                   FontSize="14" FontWeight="Bold" Margin="0,0,0,10"/>
+
+                        <Border Grid.Row="1" Background="#F5F5F5" BorderBrush="#DDD" BorderThickness="1" CornerRadius="5">
+                            <Canvas x:Name="CategoryBarCanvas" Width="900" Height="400" 
+                                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+
+                        <WrapPanel x:Name="CategoryLegend" Grid.Row="2" Orientation="Horizontal" 
+                                   HorizontalAlignment="Center" Margin="0,10"/>
+
+                        <DataGrid x:Name="CategoryGrid" Grid.Row="3" AutoGenerateColumns="True" 
+                                  HeadersVisibility="Column" IsReadOnly="True"
+                                  FontSize="13" Margin="0,10,0,0" RowHeight="30" MaxHeight="300"/>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- ====== Вкладка 3: Дефекты ====== -->
+            <TabItem Header="⚠️ Дефекты">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+                    <Grid Margin="10">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="400"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Text="📊 Распределение дефектов по критичности" 
+                                   FontSize="14" FontWeight="Bold" Margin="0,0,0,10"/>
+
+                        <Border Grid.Row="1" Background="#F5F5F5" BorderBrush="#DDD" BorderThickness="1" CornerRadius="5">
+                            <Canvas x:Name="DefectsPieCanvas" Width="450" Height="350" 
+                                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+
+                        <WrapPanel x:Name="DefectsLegend" Grid.Row="2" Orientation="Horizontal" 
+                                   HorizontalAlignment="Center" Margin="0,10"/>
+
+                        <DataGrid x:Name="DefectsGrid" Grid.Row="3" AutoGenerateColumns="True" 
+                                  HeadersVisibility="Column" IsReadOnly="True"
+                                  FontSize="13" Margin="0,10,0,0" RowHeight="30" MaxHeight="300"/>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- ====== Вкладка 4: Ремонты ====== -->
+            <TabItem Header="🔧 Ремонты">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+                    <Grid Margin="10">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="450"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Text="📊 Стоимость ремонтов по объектам (Топ-10)" 
+                                   FontSize="14" FontWeight="Bold" Margin="0,0,0,10"/>
+
+                        <Border Grid.Row="1" Background="#F5F5F5" BorderBrush="#DDD" BorderThickness="1" CornerRadius="5">
+                            <Canvas x:Name="RepairsBarCanvas" Width="900" Height="400" 
+                                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+
+                        <WrapPanel x:Name="RepairsLegend" Grid.Row="2" Orientation="Horizontal" 
+                                   HorizontalAlignment="Center" Margin="0,10"/>
+
+                        <DataGrid x:Name="RepairsGrid" Grid.Row="3" AutoGenerateColumns="True" 
+                                  HeadersVisibility="Column" IsReadOnly="True"
+                                  FontSize="13" Margin="0,10,0,0" RowHeight="30" MaxHeight="300"/>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- ====== Вкладка 5: Общая статистика ====== -->
+            <TabItem Header="📈 Общая статистика">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+                    <Grid Margin="10">
+                        <DataGrid x:Name="StatsGrid" AutoGenerateColumns="False" 
+                                  HeadersVisibility="Column" IsReadOnly="True"
+                                  FontSize="14" RowHeight="35">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Показатель" Width="300" Binding="{Binding Name}"/>
+                                <DataGridTextColumn Header="Значение" Width="200" Binding="{Binding Value}"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+
+        <!-- Кнопки -->
+        <Border Grid.Row="2" BorderBrush="#DDD" BorderThickness="0,1,0,0" Padding="10" Margin="0,10,0,0">
+            <WrapPanel HorizontalAlignment="Right">
+                <Button x:Name="BtnPrint" Click="BtnPrint_Click" 
+                        Content="🖨️ Печать отчёта" Width="140" Height="35" Margin="5"
+                        Background="#3498DB" Foreground="White" FontWeight="Bold" Cursor="Hand"/>
+                <Button x:Name="BtnExportChartImage" Click="BtnExportChartImage_Click" 
+                        Content="📸 Экспорт диаграммы (PNG)" Width="190" Height="35" Margin="5"
+                        Background="#9B59B6" Foreground="White" FontWeight="Bold" Cursor="Hand"/>
+                <Button x:Name="BtnExport" Click="BtnExport_Click" 
+                        Content="📊 Экспорт данных в Excel" Width="190" Height="35" Margin="5"
+                        Background="#27AE60" Foreground="White" FontWeight="Bold" Cursor="Hand"/>
+                <Button x:Name="BtnClose" Click="BtnClose_Click" 
+                        Content="❌ Закрыть" Width="100" Height="35" Margin="5"
+                        Background="#95A5A6" Foreground="White" FontWeight="Bold" Cursor="Hand"/>
+            </WrapPanel>
+        </Border>
+    </Grid>
+</Window>

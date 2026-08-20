@@ -1,0 +1,551 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище MerissaDataBaseModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Defects">
+          <Key>
+            <PropertyRef Name="defect_id" />
+          </Key>
+          <Property Name="defect_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="inspection_id" Type="int" Nullable="false" />
+          <Property Name="description" Type="nvarchar" MaxLength="300" Nullable="false" />
+          <Property Name="severity" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="is_fixed" Type="bit" />
+        </EntityType>
+        <EntityType Name="Employees">
+          <Key>
+            <PropertyRef Name="employee_id" />
+          </Key>
+          <Property Name="employee_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="full_name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="position" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Inspections">
+          <Key>
+            <PropertyRef Name="inspection_id" />
+          </Key>
+          <Property Name="inspection_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="object_id" Type="int" Nullable="false" />
+          <Property Name="inspection_date" Type="date" Nullable="false" />
+          <Property Name="employee_id" Type="int" Nullable="false" />
+          <Property Name="conclusion" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="Objects">
+          <Key>
+            <PropertyRef Name="object_id" />
+          </Key>
+          <Property Name="object_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="cad_num" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="address" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="total_area" Type="decimal" Precision="7" Scale="2" Nullable="false" />
+          <Property Name="floor" Type="int" />
+          <Property Name="category" Type="nvarchar" MaxLength="30" Nullable="false" />
+          <Property Name="status_id" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Repair_Defects">
+          <Key>
+            <PropertyRef Name="rd_id" />
+          </Key>
+          <Property Name="rd_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="repair_id" Type="int" Nullable="false" />
+          <Property Name="defect_id" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Repairs">
+          <Key>
+            <PropertyRef Name="repair_id" />
+          </Key>
+          <Property Name="repair_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="object_id" Type="int" Nullable="false" />
+          <Property Name="start_date" Type="date" Nullable="false" />
+          <Property Name="end_date" Type="date" />
+          <Property Name="repair_type" Type="nvarchar" MaxLength="30" Nullable="false" />
+          <Property Name="description" Type="nvarchar" MaxLength="500" />
+          <Property Name="cost" Type="decimal" Precision="9" Scale="2" />
+          <Property Name="contractor" Type="nvarchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="Statuses">
+          <Key>
+            <PropertyRef Name="status_id" />
+          </Key>
+          <Property Name="status_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="status_name" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Users">
+          <Key>
+            <PropertyRef Name="user_id" />
+          </Key>
+          <Property Name="user_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="login" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="password_hash" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="full_name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="role" Type="nvarchar" MaxLength="30" Nullable="false" />
+          <Property Name="is_active" Type="bit" Nullable="false" />
+          <Property Name="created_date" Type="datetime" Nullable="false" />
+          <Property Name="last_login" Type="datetime" />
+        </EntityType>
+        <Association Name="FK_Defects_Inspections">
+          <End Role="Inspections" Type="Self.Inspections" Multiplicity="1" />
+          <End Role="Defects" Type="Self.Defects" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Inspections">
+              <PropertyRef Name="inspection_id" />
+            </Principal>
+            <Dependent Role="Defects">
+              <PropertyRef Name="inspection_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Inspections_Employees">
+          <End Role="Employees" Type="Self.Employees" Multiplicity="1" />
+          <End Role="Inspections" Type="Self.Inspections" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employees">
+              <PropertyRef Name="employee_id" />
+            </Principal>
+            <Dependent Role="Inspections">
+              <PropertyRef Name="employee_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Inspections_Objects">
+          <End Role="Objects" Type="Self.Objects" Multiplicity="1" />
+          <End Role="Inspections" Type="Self.Inspections" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Objects">
+              <PropertyRef Name="object_id" />
+            </Principal>
+            <Dependent Role="Inspections">
+              <PropertyRef Name="object_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Objects_Statuses">
+          <End Role="Statuses" Type="Self.Statuses" Multiplicity="1" />
+          <End Role="Objects" Type="Self.Objects" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Statuses">
+              <PropertyRef Name="status_id" />
+            </Principal>
+            <Dependent Role="Objects">
+              <PropertyRef Name="status_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RepairDefects_Defects">
+          <End Role="Defects" Type="Self.Defects" Multiplicity="1" />
+          <End Role="Repair_Defects" Type="Self.Repair_Defects" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Defects">
+              <PropertyRef Name="defect_id" />
+            </Principal>
+            <Dependent Role="Repair_Defects">
+              <PropertyRef Name="defect_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RepairDefects_Repairs">
+          <End Role="Repairs" Type="Self.Repairs" Multiplicity="1" />
+          <End Role="Repair_Defects" Type="Self.Repair_Defects" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Repairs">
+              <PropertyRef Name="repair_id" />
+            </Principal>
+            <Dependent Role="Repair_Defects">
+              <PropertyRef Name="repair_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Repairs_Objects">
+          <End Role="Objects" Type="Self.Objects" Multiplicity="1" />
+          <End Role="Repairs" Type="Self.Repairs" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Objects">
+              <PropertyRef Name="object_id" />
+            </Principal>
+            <Dependent Role="Repairs">
+              <PropertyRef Name="object_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище MerissaDataBaseModelContainer">
+          <EntitySet Name="Defects" EntityType="Self.Defects" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Employees" EntityType="Self.Employees" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Inspections" EntityType="Self.Inspections" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Objects" EntityType="Self.Objects" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Repair_Defects" EntityType="Self.Repair_Defects" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Repairs" EntityType="Self.Repairs" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Statuses" EntityType="Self.Statuses" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Users" EntityType="Self.Users" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Defects_Inspections" Association="Self.FK_Defects_Inspections">
+            <End Role="Inspections" EntitySet="Inspections" />
+            <End Role="Defects" EntitySet="Defects" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Inspections_Employees" Association="Self.FK_Inspections_Employees">
+            <End Role="Employees" EntitySet="Employees" />
+            <End Role="Inspections" EntitySet="Inspections" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Inspections_Objects" Association="Self.FK_Inspections_Objects">
+            <End Role="Objects" EntitySet="Objects" />
+            <End Role="Inspections" EntitySet="Inspections" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Objects_Statuses" Association="Self.FK_Objects_Statuses">
+            <End Role="Statuses" EntitySet="Statuses" />
+            <End Role="Objects" EntitySet="Objects" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RepairDefects_Defects" Association="Self.FK_RepairDefects_Defects">
+            <End Role="Defects" EntitySet="Defects" />
+            <End Role="Repair_Defects" EntitySet="Repair_Defects" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RepairDefects_Repairs" Association="Self.FK_RepairDefects_Repairs">
+            <End Role="Repairs" EntitySet="Repairs" />
+            <End Role="Repair_Defects" EntitySet="Repair_Defects" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Repairs_Objects" Association="Self.FK_Repairs_Objects">
+            <End Role="Objects" EntitySet="Objects" />
+            <End Role="Repairs" EntitySet="Repairs" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="MerissaDataBaseModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Defects">
+          <Key>
+            <PropertyRef Name="defect_id" />
+          </Key>
+          <Property Name="defect_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="inspection_id" Type="Int32" Nullable="false" />
+          <Property Name="description" Type="String" MaxLength="300" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="severity" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="is_fixed" Type="Boolean" />
+          <NavigationProperty Name="Inspections" Relationship="Self.FK_Defects_Inspections" FromRole="Defects" ToRole="Inspections" />
+          <NavigationProperty Name="Repair_Defects" Relationship="Self.FK_RepairDefects_Defects" FromRole="Defects" ToRole="Repair_Defects" />
+        </EntityType>
+        <EntityType Name="Employees">
+          <Key>
+            <PropertyRef Name="employee_id" />
+          </Key>
+          <Property Name="employee_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="full_name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="position" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Inspections" Relationship="Self.FK_Inspections_Employees" FromRole="Employees" ToRole="Inspections" />
+        </EntityType>
+        <EntityType Name="Inspections">
+          <Key>
+            <PropertyRef Name="inspection_id" />
+          </Key>
+          <Property Name="inspection_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="object_id" Type="Int32" Nullable="false" />
+          <Property Name="inspection_date" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="employee_id" Type="Int32" Nullable="false" />
+          <Property Name="conclusion" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Defects" Relationship="Self.FK_Defects_Inspections" FromRole="Inspections" ToRole="Defects" />
+          <NavigationProperty Name="Employees" Relationship="Self.FK_Inspections_Employees" FromRole="Inspections" ToRole="Employees" />
+          <NavigationProperty Name="Objects" Relationship="Self.FK_Inspections_Objects" FromRole="Inspections" ToRole="Objects" />
+        </EntityType>
+        <EntityType Name="Objects">
+          <Key>
+            <PropertyRef Name="object_id" />
+          </Key>
+          <Property Name="object_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="cad_num" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="address" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="total_area" Type="Decimal" Precision="7" Scale="2" Nullable="false" />
+          <Property Name="floor" Type="Int32" />
+          <Property Name="category" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="status_id" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Inspections" Relationship="Self.FK_Inspections_Objects" FromRole="Objects" ToRole="Inspections" />
+          <NavigationProperty Name="Statuses" Relationship="Self.FK_Objects_Statuses" FromRole="Objects" ToRole="Statuses" />
+          <NavigationProperty Name="Repairs" Relationship="Self.FK_Repairs_Objects" FromRole="Objects" ToRole="Repairs" />
+        </EntityType>
+        <EntityType Name="Repair_Defects">
+          <Key>
+            <PropertyRef Name="rd_id" />
+          </Key>
+          <Property Name="rd_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="repair_id" Type="Int32" Nullable="false" />
+          <Property Name="defect_id" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Defects" Relationship="Self.FK_RepairDefects_Defects" FromRole="Repair_Defects" ToRole="Defects" />
+          <NavigationProperty Name="Repairs" Relationship="Self.FK_RepairDefects_Repairs" FromRole="Repair_Defects" ToRole="Repairs" />
+        </EntityType>
+        <EntityType Name="Repairs">
+          <Key>
+            <PropertyRef Name="repair_id" />
+          </Key>
+          <Property Name="repair_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="object_id" Type="Int32" Nullable="false" />
+          <Property Name="start_date" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="end_date" Type="DateTime" Precision="0" />
+          <Property Name="repair_type" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="description" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="cost" Type="Decimal" Precision="9" Scale="2" />
+          <Property Name="contractor" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Objects" Relationship="Self.FK_Repairs_Objects" FromRole="Repairs" ToRole="Objects" />
+          <NavigationProperty Name="Repair_Defects" Relationship="Self.FK_RepairDefects_Repairs" FromRole="Repairs" ToRole="Repair_Defects" />
+        </EntityType>
+        <EntityType Name="Statuses">
+          <Key>
+            <PropertyRef Name="status_id" />
+          </Key>
+          <Property Name="status_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="status_name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Objects" Relationship="Self.FK_Objects_Statuses" FromRole="Statuses" ToRole="Objects" />
+        </EntityType>
+        <EntityType Name="Users">
+          <Key>
+            <PropertyRef Name="user_id" />
+          </Key>
+          <Property Name="user_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="login" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="password_hash" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="full_name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="role" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="is_active" Type="Boolean" Nullable="false" />
+          <Property Name="created_date" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="last_login" Type="DateTime" Precision="3" />
+        </EntityType>
+        <Association Name="FK_Defects_Inspections">
+          <End Role="Inspections" Type="Self.Inspections" Multiplicity="1" />
+          <End Role="Defects" Type="Self.Defects" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Inspections">
+              <PropertyRef Name="inspection_id" />
+            </Principal>
+            <Dependent Role="Defects">
+              <PropertyRef Name="inspection_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RepairDefects_Defects">
+          <End Role="Defects" Type="Self.Defects" Multiplicity="1" />
+          <End Role="Repair_Defects" Type="Self.Repair_Defects" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Defects">
+              <PropertyRef Name="defect_id" />
+            </Principal>
+            <Dependent Role="Repair_Defects">
+              <PropertyRef Name="defect_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Inspections_Employees">
+          <End Role="Employees" Type="Self.Employees" Multiplicity="1" />
+          <End Role="Inspections" Type="Self.Inspections" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employees">
+              <PropertyRef Name="employee_id" />
+            </Principal>
+            <Dependent Role="Inspections">
+              <PropertyRef Name="employee_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Inspections_Objects">
+          <End Role="Objects" Type="Self.Objects" Multiplicity="1" />
+          <End Role="Inspections" Type="Self.Inspections" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Objects">
+              <PropertyRef Name="object_id" />
+            </Principal>
+            <Dependent Role="Inspections">
+              <PropertyRef Name="object_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Objects_Statuses">
+          <End Role="Statuses" Type="Self.Statuses" Multiplicity="1" />
+          <End Role="Objects" Type="Self.Objects" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Statuses">
+              <PropertyRef Name="status_id" />
+            </Principal>
+            <Dependent Role="Objects">
+              <PropertyRef Name="status_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Repairs_Objects">
+          <End Role="Objects" Type="Self.Objects" Multiplicity="1" />
+          <End Role="Repairs" Type="Self.Repairs" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Objects">
+              <PropertyRef Name="object_id" />
+            </Principal>
+            <Dependent Role="Repairs">
+              <PropertyRef Name="object_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RepairDefects_Repairs">
+          <End Role="Repairs" Type="Self.Repairs" Multiplicity="1" />
+          <End Role="Repair_Defects" Type="Self.Repair_Defects" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Repairs">
+              <PropertyRef Name="repair_id" />
+            </Principal>
+            <Dependent Role="Repair_Defects">
+              <PropertyRef Name="repair_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="MerissaDataBaseEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Defects" EntityType="Self.Defects" />
+          <EntitySet Name="Employees" EntityType="Self.Employees" />
+          <EntitySet Name="Inspections" EntityType="Self.Inspections" />
+          <EntitySet Name="Objects" EntityType="Self.Objects" />
+          <EntitySet Name="Repair_Defects" EntityType="Self.Repair_Defects" />
+          <EntitySet Name="Repairs" EntityType="Self.Repairs" />
+          <EntitySet Name="Statuses" EntityType="Self.Statuses" />
+          <EntitySet Name="Users" EntityType="Self.Users" />
+          <AssociationSet Name="FK_Defects_Inspections" Association="Self.FK_Defects_Inspections">
+            <End Role="Inspections" EntitySet="Inspections" />
+            <End Role="Defects" EntitySet="Defects" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RepairDefects_Defects" Association="Self.FK_RepairDefects_Defects">
+            <End Role="Defects" EntitySet="Defects" />
+            <End Role="Repair_Defects" EntitySet="Repair_Defects" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Inspections_Employees" Association="Self.FK_Inspections_Employees">
+            <End Role="Employees" EntitySet="Employees" />
+            <End Role="Inspections" EntitySet="Inspections" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Inspections_Objects" Association="Self.FK_Inspections_Objects">
+            <End Role="Objects" EntitySet="Objects" />
+            <End Role="Inspections" EntitySet="Inspections" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Objects_Statuses" Association="Self.FK_Objects_Statuses">
+            <End Role="Statuses" EntitySet="Statuses" />
+            <End Role="Objects" EntitySet="Objects" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Repairs_Objects" Association="Self.FK_Repairs_Objects">
+            <End Role="Objects" EntitySet="Objects" />
+            <End Role="Repairs" EntitySet="Repairs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RepairDefects_Repairs" Association="Self.FK_RepairDefects_Repairs">
+            <End Role="Repairs" EntitySet="Repairs" />
+            <End Role="Repair_Defects" EntitySet="Repair_Defects" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище MerissaDataBaseModelContainer" CdmEntityContainer="MerissaDataBaseEntities">
+          <EntitySetMapping Name="Defects">
+            <EntityTypeMapping TypeName="MerissaDataBaseModel.Defects">
+              <MappingFragment StoreEntitySet="Defects">
+                <ScalarProperty Name="defect_id" ColumnName="defect_id" />
+                <ScalarProperty Name="inspection_id" ColumnName="inspection_id" />
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="severity" ColumnName="severity" />
+                <ScalarProperty Name="is_fixed" ColumnName="is_fixed" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Employees">
+            <EntityTypeMapping TypeName="MerissaDataBaseModel.Employees">
+              <MappingFragment StoreEntitySet="Employees">
+                <ScalarProperty Name="employee_id" ColumnName="employee_id" />
+                <ScalarProperty Name="full_name" ColumnName="full_name" />
+                <ScalarProperty Name="position" ColumnName="position" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Inspections">
+            <EntityTypeMapping TypeName="MerissaDataBaseModel.Inspections">
+              <MappingFragment StoreEntitySet="Inspections">
+                <ScalarProperty Name="inspection_id" ColumnName="inspection_id" />
+                <ScalarProperty Name="object_id" ColumnName="object_id" />
+                <ScalarProperty Name="inspection_date" ColumnName="inspection_date" />
+                <ScalarProperty Name="employee_id" ColumnName="employee_id" />
+                <ScalarProperty Name="conclusion" ColumnName="conclusion" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Objects">
+            <EntityTypeMapping TypeName="MerissaDataBaseModel.Objects">
+              <MappingFragment StoreEntitySet="Objects">
+                <ScalarProperty Name="object_id" ColumnName="object_id" />
+                <ScalarProperty Name="cad_num" ColumnName="cad_num" />
+                <ScalarProperty Name="address" ColumnName="address" />
+                <ScalarProperty Name="total_area" ColumnName="total_area" />
+                <ScalarProperty Name="floor" ColumnName="floor" />
+                <ScalarProperty Name="category" ColumnName="category" />
+                <ScalarProperty Name="status_id" ColumnName="status_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Repair_Defects">
+            <EntityTypeMapping TypeName="MerissaDataBaseModel.Repair_Defects">
+              <MappingFragment StoreEntitySet="Repair_Defects">
+                <ScalarProperty Name="rd_id" ColumnName="rd_id" />
+                <ScalarProperty Name="repair_id" ColumnName="repair_id" />
+                <ScalarProperty Name="defect_id" ColumnName="defect_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Repairs">
+            <EntityTypeMapping TypeName="MerissaDataBaseModel.Repairs">
+              <MappingFragment StoreEntitySet="Repairs">
+                <ScalarProperty Name="repair_id" ColumnName="repair_id" />
+                <ScalarProperty Name="object_id" ColumnName="object_id" />
+                <ScalarProperty Name="start_date" ColumnName="start_date" />
+                <ScalarProperty Name="end_date" ColumnName="end_date" />
+                <ScalarProperty Name="repair_type" ColumnName="repair_type" />
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="cost" ColumnName="cost" />
+                <ScalarProperty Name="contractor" ColumnName="contractor" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Statuses">
+            <EntityTypeMapping TypeName="MerissaDataBaseModel.Statuses">
+              <MappingFragment StoreEntitySet="Statuses">
+                <ScalarProperty Name="status_id" ColumnName="status_id" />
+                <ScalarProperty Name="status_name" ColumnName="status_name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Users">
+            <EntityTypeMapping TypeName="MerissaDataBaseModel.Users">
+              <MappingFragment StoreEntitySet="Users">
+                <ScalarProperty Name="user_id" ColumnName="user_id" />
+                <ScalarProperty Name="login" ColumnName="login" />
+                <ScalarProperty Name="password_hash" ColumnName="password_hash" />
+                <ScalarProperty Name="full_name" ColumnName="full_name" />
+                <ScalarProperty Name="role" ColumnName="role" />
+                <ScalarProperty Name="is_active" ColumnName="is_active" />
+                <ScalarProperty Name="created_date" ColumnName="created_date" />
+                <ScalarProperty Name="last_login" ColumnName="last_login" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

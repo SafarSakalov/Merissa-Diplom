@@ -1,0 +1,78 @@
+﻿<Window x:Class="Merissa.EditObjectDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="✏️ Редактирование объекта недвижимости" 
+        Height="503.74" Width="550"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Кадастровый номер:" FontWeight="Bold" Margin="0,5"/>
+        <TextBox x:Name="txtCadNum" Grid.Row="1" Height="30" Margin="0,0,0,10"/>
+
+        <TextBlock Grid.Row="2" Text="Адрес:" FontWeight="Bold" Margin="0,5"/>
+        <TextBox x:Name="txtAddress" Grid.Row="3" Height="30" Margin="0,0,0,10"/>
+
+        <Grid Grid.Row="4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Площадь (м²):" FontWeight="Bold" Margin="0,5"/>
+                <TextBox x:Name="txtArea" Height="30" Margin="0,0,10,10"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1">
+                <TextBlock Text="Этаж:" FontWeight="Bold" Margin="0,5"/>
+                <TextBox x:Name="txtFloor" Height="30" Margin="0,0,0,10"/>
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="5">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Категория:" FontWeight="Bold" Margin="0,5"/>
+                <ComboBox x:Name="cmbCategory" Height="30" Margin="0,0,10,10">
+                    <ComboBoxItem Content="Торговое"/>
+                    <ComboBoxItem Content="Офисное"/>
+                    <ComboBoxItem Content="Складское"/>
+                    <ComboBoxItem Content="Техническое"/>
+                </ComboBox>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1">
+                <TextBlock Text="Статус:" FontWeight="Bold" Margin="0,5"/>
+                <ComboBox x:Name="cmbStatus" Height="30" Margin="0,0,0,10"
+                          DisplayMemberPath="status_name" SelectedValuePath="status_id"/>
+            </StackPanel>
+        </Grid>
+
+        <StackPanel Grid.Row="9" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button x:Name="BtnSave" Click="BtnSave_Click" 
+                    Content="💾 Сохранить" Width="100" Height="35" Margin="0,0,10,0"
+                    Background="#27AE60" Foreground="White" FontWeight="Bold"/>
+            <Button x:Name="BtnCancel" Click="BtnCancel_Click" 
+                    Content="❌ Отмена" Width="100" Height="35"
+                    Background="#95A5A6" Foreground="White" FontWeight="Bold"/>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,106 @@
+﻿<Window x:Class="Merissa.AddInspectionDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="🔍 Добавление технического осмотра" 
+        Height="500" Width="550"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="#F4F7FA">
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="EmeraldDark" Color="#0B3B2F"/>
+        <SolidColorBrush x:Key="Gold" Color="#D4AF37"/>
+
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#1A2C3E"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="BorderBrush" Value="#E2E8F0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#1A2C3E"/>
+            <Setter Property="CaretBrush" Value="#D4AF37"/>
+            <Style.Triggers>
+                <Trigger Property="IsFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="#D4AF37"/>
+                    <Setter Property="BorderThickness" Value="2"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="BorderBrush" Value="#E2E8F0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#1A2C3E"/>
+        </Style>
+
+        <Style TargetType="DatePicker">
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="BorderBrush" Value="#E2E8F0"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#1A2C3E"/>
+        </Style>
+
+        <Style x:Key="DialogButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Width" Value="110"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#0B3B2F" Height="50" Margin="0,0,0,20">
+            <TextBlock Text="🔍 ДОБАВЛЕНИЕ ТЕХНИЧЕСКОГО ОСМОТРА" 
+                       FontSize="14" FontWeight="Bold" Foreground="#D4AF37"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Border>
+
+        <TextBlock Grid.Row="1" Text="Объект:" FontWeight="Bold" Margin="0,0,0,5"/>
+        <ComboBox x:Name="cmbObject" Grid.Row="2" Margin="0,0,0,15"
+                  DisplayMemberPath="address" SelectedValuePath="object_id"/>
+
+        <TextBlock Grid.Row="3" Text="Дата осмотра:" FontWeight="Bold" Margin="0,0,0,5"/>
+        <DatePicker x:Name="dpDate" Grid.Row="4" Margin="0,0,0,15"/>
+
+        <TextBlock Grid.Row="5" Text="Инспектор:" FontWeight="Bold" Margin="0,0,0,5"/>
+        <ComboBox x:Name="cmbEmployee" Grid.Row="6" Margin="0,0,0,15"
+                  DisplayMemberPath="full_name" SelectedValuePath="employee_id"/>
+
+        <TextBlock Grid.Row="7" Text="Заключение:" FontWeight="Bold" Margin="0,0,0,5"/>
+        <TextBox x:Name="txtConclusion" Grid.Row="8" Height="80" TextWrapping="Wrap"
+                 AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
+                 Margin="0,0,0,20"/>
+
+        <StackPanel Grid.Row="9" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button x:Name="BtnSave" Click="BtnSave_Click" 
+                    Content="💾 Сохранить" Style="{StaticResource DialogButtonStyle}"
+                    Background="#D4AF37" Foreground="#0B3B2F"/>
+            <Button x:Name="BtnCancel" Click="BtnCancel_Click" 
+                    Content="❌ Отмена" Style="{StaticResource DialogButtonStyle}"
+                    Background="#6B7A8A" Foreground="White" Margin="10,0,0,0"/>
+        </StackPanel>
+    </Grid>
+</Window>

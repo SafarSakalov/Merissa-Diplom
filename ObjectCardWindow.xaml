@@ -1,0 +1,249 @@
+﻿<Window x:Class="Merissa.ObjectCardWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Карточка объекта недвижимости" 
+        Height="750" Width="1000"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResize"
+        Background="#F4F7FA">
+
+    <Window.Resources>
+        <!-- Цвета -->
+        <SolidColorBrush x:Key="EmeraldDark" Color="#0B3B2F"/>
+        <SolidColorBrush x:Key="Emerald" Color="#0D9488"/>
+        <SolidColorBrush x:Key="Gold" Color="#D4AF37"/>
+        <SolidColorBrush x:Key="GoldLight" Color="#FEF5E6"/>
+        <SolidColorBrush x:Key="TextPrimary" Color="#1A2C3E"/>
+        <SolidColorBrush x:Key="TextSecondary" Color="#6B7A8A"/>
+        <SolidColorBrush x:Key="Border" Color="#E2E8F0"/>
+
+        <Style x:Key="SectionHeaderStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#0B3B2F"/>
+            <Setter Property="Margin" Value="0,15,0,10"/>
+        </Style>
+
+        <Style x:Key="InfoLabelStyle" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#6B7A8A"/>
+            <Setter Property="Width" Value="140"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+
+        <Style x:Key="InfoValueStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#1A2C3E"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+
+        <Style TargetType="TabItem">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Background" Value="#F8FAFC"/>
+            <Setter Property="Foreground" Value="#6B7A8A"/>
+            <Setter Property="Padding" Value="20,10"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#0B3B2F"/>
+                    <Setter Property="Foreground" Value="#D4AF37"/>
+                </Trigger>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#D4AF37"/>
+                    <Setter Property="Foreground" Value="#0B3B2F"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="DataGrid">
+            <Setter Property="RowHeight" Value="40"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Border}"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="SelectionMode" Value="Single"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="{StaticResource Border}"/>
+        </Style>
+
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#F8FAFC"/>
+            <Setter Property="Foreground" Value="{StaticResource TextSecondary}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Border}"/>
+            <Setter Property="BorderThickness" Value="0,0,1,0"/>
+            <Setter Property="Padding" Value="12,0"/>
+        </Style>
+
+        <Style TargetType="DataGridRow">
+            <Setter Property="BorderBrush" Value="{StaticResource Border}"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="{StaticResource GoldLight}"/>
+                    <Setter Property="BorderBrush" Value="{StaticResource Gold}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="DataGridCell">
+            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+
+        <Style x:Key="CardButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="MinWidth" Value="120"/>
+            <Setter Property="Margin" Value="8,0"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Верхний заголовок -->
+        <Border Grid.Row="0" Background="#0B3B2F" Height="70">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock x:Name="TitleIcon" Text="🏠" FontSize="24" Margin="0,0,10,0"/>
+                <TextBlock x:Name="TitleText" Text="Карточка объекта" FontSize="20" FontWeight="Bold" Foreground="#D4AF37"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Табы с информацией -->
+        <TabControl Grid.Row="1" Margin="15,10">
+
+            <!-- Вкладка 1: Основная информация -->
+            <TabItem Header="Основная информация">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+                    <Border Background="White" Margin="10" Padding="20" BorderBrush="#E2E8F0" BorderThickness="1">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Grid.Row="0" Grid.Column="0" Style="{StaticResource InfoLabelStyle}" Text="Кадастровый номер:"/>
+                            <TextBlock x:Name="txtCadNum" Grid.Row="0" Grid.Column="1" Style="{StaticResource InfoValueStyle}" FontFamily="Consolas"/>
+
+                            <TextBlock Grid.Row="1" Grid.Column="0" Style="{StaticResource InfoLabelStyle}" Text="Адрес:"/>
+                            <TextBlock x:Name="txtAddress" Grid.Row="1" Grid.Column="1" Style="{StaticResource InfoValueStyle}" TextWrapping="Wrap"/>
+
+                            <TextBlock Grid.Row="2" Grid.Column="0" Style="{StaticResource InfoLabelStyle}" Text="Площадь:"/>
+                            <TextBlock x:Name="txtArea" Grid.Row="2" Grid.Column="1" Style="{StaticResource InfoValueStyle}"/>
+
+                            <TextBlock Grid.Row="3" Grid.Column="0" Style="{StaticResource InfoLabelStyle}" Text="Этаж:"/>
+                            <TextBlock x:Name="txtFloor" Grid.Row="3" Grid.Column="1" Style="{StaticResource InfoValueStyle}"/>
+
+                            <TextBlock Grid.Row="4" Grid.Column="0" Style="{StaticResource InfoLabelStyle}" Text="Категория:"/>
+                            <TextBlock x:Name="txtCategory" Grid.Row="4" Grid.Column="1" Style="{StaticResource InfoValueStyle}"/>
+
+                            <TextBlock Grid.Row="5" Grid.Column="0" Style="{StaticResource InfoLabelStyle}" Text="Текущий статус:"/>
+                            <TextBlock x:Name="txtStatus" Grid.Row="5" Grid.Column="1" Style="{StaticResource InfoValueStyle}" FontWeight="Bold"/>
+
+                            <TextBlock Grid.Row="6" Grid.Column="0" Style="{StaticResource InfoLabelStyle}" Text="Дата добавления:"/>
+                            <TextBlock x:Name="txtCreatedDate" Grid.Row="6" Grid.Column="1" Style="{StaticResource InfoValueStyle}"/>
+                        </Grid>
+                    </Border>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- Вкладка 2: История осмотров -->
+            <TabItem Header="История осмотров">
+                <Border Background="White" Margin="10" Padding="10" BorderBrush="#E2E8F0" BorderThickness="1">
+                    <DataGrid x:Name="dgInspections" AutoGenerateColumns="True" IsReadOnly="True"/>
+                </Border>
+            </TabItem>
+
+            <!-- Вкладка 3: Дефекты -->
+            <TabItem Header="Дефекты">
+                <Border Background="White" Margin="10" Padding="10" BorderBrush="#E2E8F0" BorderThickness="1">
+                    <DataGrid x:Name="dgDefects" AutoGenerateColumns="True" IsReadOnly="True"/>
+                </Border>
+            </TabItem>
+
+            <!-- Вкладка 4: Ремонты -->
+            <TabItem Header="Ремонты">
+                <Border Background="White" Margin="10" Padding="10" BorderBrush="#E2E8F0" BorderThickness="1">
+                    <DataGrid x:Name="dgRepairs" AutoGenerateColumns="True" IsReadOnly="True"/>
+                </Border>
+            </TabItem>
+
+            <!-- Вкладка 5: Аренда -->
+            <TabItem Header="Аренда">
+                <Border Background="White" Margin="10" Padding="20" BorderBrush="#E2E8F0" BorderThickness="1">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Style="{StaticResource InfoLabelStyle}" Text="Статус аренды:"/>
+                        <TextBlock x:Name="txtRentalStatus" Grid.Row="0" Grid.Column="1" Style="{StaticResource InfoValueStyle}" FontWeight="Bold"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Style="{StaticResource InfoLabelStyle}" Text="Арендатор:"/>
+                        <TextBlock x:Name="txtTenant" Grid.Row="1" Grid.Column="1" Style="{StaticResource InfoValueStyle}"/>
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Style="{StaticResource InfoLabelStyle}" Text="Начало аренды:"/>
+                        <TextBlock x:Name="txtRentalStart" Grid.Row="2" Grid.Column="1" Style="{StaticResource InfoValueStyle}"/>
+
+                        <TextBlock Grid.Row="3" Grid.Column="0" Style="{StaticResource InfoLabelStyle}" Text="Окончание аренды:"/>
+                        <TextBlock x:Name="txtRentalEnd" Grid.Row="3" Grid.Column="1" Style="{StaticResource InfoValueStyle}"/>
+
+                        <TextBlock Grid.Row="4" Grid.Column="0" Style="{StaticResource InfoLabelStyle}" Text="Ежемесячный платёж:"/>
+                        <TextBlock x:Name="txtRentalPayment" Grid.Row="4" Grid.Column="1" Style="{StaticResource InfoValueStyle}"/>
+
+                        <TextBlock Grid.Row="5" Grid.Column="0" Style="{StaticResource InfoLabelStyle}" Text="Контакты арендатора:"/>
+                        <TextBlock x:Name="txtRentalContacts" Grid.Row="5" Grid.Column="1" Style="{StaticResource InfoValueStyle}"/>
+                    </Grid>
+                </Border>
+            </TabItem>
+        </TabControl>
+
+        <!-- Нижняя панель с кнопками -->
+        <Border Grid.Row="2" Background="White" BorderBrush="#E2E8F0" BorderThickness="0,1,0,0" Padding="15">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="BtnEdit" Click="BtnEdit_Click" 
+                        Content="✏️ Редактировать" Style="{StaticResource CardButtonStyle}"
+                        Background="#D4AF37" Foreground="#0B3B2F"/>
+                <Button x:Name="BtnExport" Click="BtnExport_Click" 
+                        Content="📊 Экспорт карточки" Style="{StaticResource CardButtonStyle}"
+                        Background="#0D9488" Foreground="White"/>
+                <Button x:Name="BtnClose" Click="BtnClose_Click" 
+                        Content="❌ Закрыть" Style="{StaticResource CardButtonStyle}"
+                        Background="#6B7A8A" Foreground="White"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
